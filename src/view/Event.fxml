@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="600.0" prefWidth="806.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.EventController">
+    <children>
+        <!-- Sidebar -->
+        <Pane prefHeight="600.0" prefWidth="150.0" style="-fx-background-color: #696969;">
+            <children>
+                <ImageView fitHeight="190.0" fitWidth="208.0" layoutX="-20.0" layoutY="-10.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Logo.png" />
+                    </image>
+                </ImageView>
+                <Button fx:id="goToDashboard" layoutX="15.0" layoutY="145.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="35.0" prefWidth="120.0" text="Dashboard" />
+                <Button fx:id="goToClient" layoutX="15.0" layoutY="198.0" mnemonicParsing="false" onAction="#goToClient" prefHeight="35.0" prefWidth="120.0" text="Client" />
+                <Button fx:id="goToEvent" layoutX="15.0" layoutY="252.0" mnemonicParsing="false" onAction="#goToEvent" prefHeight="35.0" prefWidth="120.0" text="Event" />
+                <Button fx:id="goToSchedule" layoutX="15.0" layoutY="307.0" mnemonicParsing="false" onAction="#goToSchedule" prefHeight="35.0" prefWidth="120.0" text="Schedule" />
+            </children>
+        </Pane>
+                <Label layoutX="166.0" layoutY="20.0" prefHeight="56.0" prefWidth="400.0" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Event Management">
+            <font>
+                <Font size="32.0" />
+            </font>
+        </Label>
+
+                <Button fx:id="btnAddEventTop" layoutX="670.0" layoutY="70.0" mnemonicParsing="false" text="Tambah Event" />
+
+                <TableView fx:id="eventTable" layoutX="166.0" layoutY="120.0" prefHeight="400.0" prefWidth="620.0">
+                    <columns>
+                        <TableColumn fx:id="numberColumn" prefWidth="48.0" text="No." />
+                        <TableColumn fx:id="nameColumn" prefWidth="100.0" text="Nama Event" />
+                        <TableColumn fx:id="descriptionColumn" prefWidth="100.0" text="Deskripsi" />
+                        <TableColumn fx:id="categoryColumn" prefWidth="100.0" text="Kategori" />
+                        <TableColumn fx:id="dateColumn" prefWidth="100.0" text="Tanggal" />
+                        <TableColumn fx:id="locationColumn" prefWidth="100.0" text="Lokasi" />
+                        <TableColumn fx:id="clientNameColumn" prefWidth="120.0" text="Nama Client" />
+                    </columns>
+                </TableView>
+
+                <!-- Event Form Popup -->
+                <AnchorPane fx:id="addEventPopup" layoutX="125.0" layoutY="100.0" prefHeight="400.0" prefWidth="400.0" style="-fx-background-color: white; -fx-border-color: black; -fx-border-width: 2;" visible="false">
+                    <children>
+                        <Label layoutX="20.0" layoutY="10.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Event Form" />
+                        <TextField fx:id="nameField" layoutX="20.0" layoutY="50.0" prefWidth="360.0" promptText="Nama Event" />
+                        <TextField fx:id="descriptionField" layoutX="20.0" layoutY="100.0" prefWidth="360.0" promptText="Deskripsi" />
+                        <ComboBox fx:id="categoryComboBox" layoutX="20.0" layoutY="150.0" prefWidth="360.0" promptText="Pilih Kategori" />
+                        <DatePicker fx:id="eventDatePicker" layoutX="20.0" layoutY="200.0" prefWidth="360.0" promptText="Pilih Tanggal" />
+                        <TextField fx:id="locationField" layoutX="20.0" layoutY="250.0" prefWidth="360.0" promptText="Lokasi" />
+                        <ComboBox fx:id="clientComboBox" layoutX="20.0" layoutY="300.0" prefWidth="360.0" promptText="Pilih Client" />
+                        
+                        <!-- Buttons -->
+                        <Button fx:id="btnSaveEvent" layoutX="20.0" layoutY="350.0" text="Simpan" />
+                        <Button fx:id="btnUpdateEvent" layoutX="100.0" layoutY="350.0" text="Update" visible="false" />
+                        <Button fx:id="btnDeleteEvent" layoutX="180.0" layoutY="350.0" text="Hapus" visible="false" />
+                        <Button fx:id="btnCancelEvent" layoutX="260.0" layoutY="350.0" text="Batal" />
+                    </children>
+                </AnchorPane>
+            </children>
+        </AnchorPane>

@@ -1,1 +1,1 @@
-# SMEO-Event-Organization-Management-Syste
+README
